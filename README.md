@@ -22,7 +22,7 @@ A modern, responsive checkout page built with Next.js 15, TypeScript, and Tailwi
 
 ### Prerequisites
 
-- Node.js 18.x or higher
+- Node.js 20.x or higher
 - npm, yarn, pnpm, or bun
 
 ### Installation
