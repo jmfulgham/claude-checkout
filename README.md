@@ -1,8 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Checkout App
 
+A modern, responsive checkout page built with Next.js 15, TypeScript, and Tailwind CSS. Features a split-view design with a payment form on the left and order summary on the right.
+
+## Features
+
+- ✅ **Contact Information Form** - Email and phone number collection
+- ✅ **Shipping & Billing Address** - Complete address forms with option to use same address
+- ✅ **Secure Payment Form** - Credit card details with SSL encryption indicator
+- ✅ **Order Summary** - Product images, names, prices, and quantity display
+- ✅ **Responsive Design** - Mobile-friendly layout that stacks vertically on small screens
+- ✅ **TypeScript** - Full type safety throughout the application
+- ✅ **Form Validation** - Built-in HTML5 validation with required fields
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Image Optimization**: Next.js Image component
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18.x or higher
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+1. **Update your environment**
+   ```bash
+   nvm use
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   ```
+
+2. **Update the checkout page**
+    - Change `app/checkout/page.tsx` with the as needed
+
+3. **Configure Next.js for remote images**
+
+   Update `next.config.ts`:
+   ```typescript
+   import type { NextConfig } from 'next';
+
+   const nextConfig: NextConfig = {
+     images: {
+       remotePatterns: [
+         {
+           protocol: 'https',
+           hostname: 'images.unsplash.com',
+           pathname: '/**',
+         },
+       ],
+     },
+   };
+
+   export default nextConfig;
+   ```
+
+### Running the Development Server
 
 ```bash
 npm run dev
@@ -10,27 +69,49 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000/checkout](http://localhost:3000/checkout) in your browser to see the checkout page.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Building for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Customization
 
-To learn more about Next.js, take a look at the following resources:
+### Updating Order Items
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Replace the sample `orderItems` array in `app/checkout/page.tsx`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```typescript
+const orderItems: OrderItem[] = [
+  {
+    id: '1',
+    name: 'Your Product Name',
+    price: 99.99,
+    quantity: 2,
+    image: 'https://your-image-url.com/image.jpg'
+  },
+  // Add more items...
+];
+```
 
-## Deploy on Vercel
+### Styling Customization
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app uses Tailwind CSS utility classes. Modify colors, spacing, and other styles directly in the JSX:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Responsive Breakpoints
+
+- **Mobile**: Single column layout (< 1024px)
+- **Desktop**: Two column layout (≥ 1024px)
+- **Order Summary**: Sticky positioning on desktop
+
+## Future Enhancements
+
+- [ ] Add form validation library (Zod, Yup)
+- [ ] Integrate real payment processor (Stripe/PayPal)
+- [ ] Add loading states and error handling
+- [ ] Add testing coverage
